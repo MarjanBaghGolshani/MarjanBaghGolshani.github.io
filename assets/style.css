@@ -93,7 +93,7 @@ nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
 .hero { padding: 4rem 0 2rem; display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
 .hero .eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .6rem; }
 .hero .tagline { font-family: var(--serif); font-size: 1.35rem; color: var(--muted); margin-bottom: 1.2rem; }
-.avatar { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+.avatar { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
 .buttons { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.4rem; }
 .btn {
   display: inline-block; padding: .55rem 1.1rem; border-radius: 999px; font-size: .95rem; font-weight: 500;
