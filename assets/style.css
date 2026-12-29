@@ -157,3 +157,225 @@ footer ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; f
   .hero .avatar { order: -1; width: 120px; height: 120px; }
   .news li { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* =====================================================================
+   Visual refresh: colour per research thread, motion, figures, gallery
+   ===================================================================== */
+:root {
+  --c-safety: #6b4fd8;   /* multi-agent LLM safety */
+  --c-cancer: #d0435b;   /* cancer immunotherapy */
+  --c-cell:   #11998a;   /* virtual cells & GRNs */
+  --shadow-sm: 0 1px 2px rgba(20,24,33,.05), 0 2px 8px rgba(20,24,33,.05);
+  --shadow-md: 0 6px 24px rgba(20,24,33,.10), 0 2px 6px rgba(20,24,33,.06);
+  --grad: linear-gradient(120deg, var(--c-safety), var(--accent) 45%, var(--c-cell));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-safety: #a693ff; --c-cancer: #ff8597; --c-cell: #4fd6c4;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.3); --shadow-md: 0 8px 28px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"] {
+  --c-safety: #a693ff; --c-cancer: #ff8597; --c-cell: #4fd6c4;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3); --shadow-md: 0 8px 28px rgba(0,0,0,.45);
+}
+
+body { overflow-x: clip; }
+::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+
+/* Header: frosted glass */
+.site-header {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+}
+.brand { position: relative; padding-left: 1.6rem; }
+.brand::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 1.1rem; height: 1.1rem; transform: translateY(-50%);
+  border-radius: 5px; background: var(--grad);
+}
+nav a { transition: color .2s; }
+.theme-toggle { transition: transform .4s, border-color .2s; }
+.theme-toggle:hover { transform: rotate(180deg); border-color: var(--accent); }
+
+/* Section headings with a short gradient bar */
+main h2 { position: relative; padding-bottom: .5rem; }
+main h2::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 3px; border-radius: 3px; background: var(--grad);
+}
+
+/* Page-top band on inner pages */
+main > h1:first-child {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  width: fit-content;
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; isolation: isolate; }
+.hero-canvas {
+  position: absolute; inset: 0 -16px; z-index: -1; width: calc(100% + 32px); height: 100%;
+  pointer-events: none; opacity: .55;
+  -webkit-mask-image: linear-gradient(90deg, transparent 52%, #000 78%);
+  mask-image: linear-gradient(90deg, transparent 52%, #000 78%);
+}
+.hero::before {
+  content: ""; position: absolute; z-index: -2; inset: -10% -20% -10% 30%;
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--c-safety) 16%, transparent), transparent) 70% 30% / 55% 70% no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--c-cell) 16%, transparent), transparent) 95% 75% / 50% 60% no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--c-cancer) 10%, transparent), transparent) 40% 90% / 40% 50% no-repeat;
+  filter: blur(10px);
+}
+.hero h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); letter-spacing: -.01em; }
+.hero .eyebrow {
+  display: inline-block; background: var(--accent-soft); padding: .25rem .7rem; border-radius: 999px;
+  letter-spacing: .08em;
+}
+.avatar-ring {
+  border-radius: 50%; padding: 4px; background: conic-gradient(from 210deg, var(--c-safety), var(--accent), var(--c-cell), var(--c-cancer), var(--c-safety));
+  display: inline-block; line-height: 0; box-shadow: var(--shadow-md);
+  animation: ring-spin 14s linear infinite;
+}
+.avatar-ring .avatar { animation: ring-spin 14s linear infinite reverse; border: 4px solid var(--bg); box-shadow: none; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+
+.btn { transition: transform .15s, box-shadow .2s, background .2s, color .2s; }
+.btn:hover { opacity: 1; transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.btn.primary { background: var(--accent); border-color: var(--accent); }
+.btn:not(.primary):hover { background: var(--accent-soft); }
+
+/* ---------- Cards: colour per thread ---------- */
+.card { --c: var(--accent); position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s, border-color .2s; box-shadow: var(--shadow-sm); }
+.card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); }
+a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
+a.card[href*="llm-safety"]   { --c: var(--c-safety); }
+a.card[href*="cancer"]       { --c: var(--c-cancer); }
+a.card[href*="virtual-cell"] { --c: var(--c-cell); }
+.card .icon {
+  width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; font-size: 1.45rem;
+  background: color-mix(in srgb, var(--c) 13%, transparent); margin-bottom: .8rem;
+  transition: transform .3s;
+}
+a.card:hover .icon { transform: scale(1.08) rotate(-4deg); }
+a.card h3 { transition: color .2s; }
+a.card:hover h3 { color: var(--c); }
+
+/* ---------- News as a timeline ---------- */
+.news { position: relative; }
+.news li { position: relative; border-bottom: 0; padding: .7rem 0 .7rem 1.6rem; }
+.news::before { content: ""; position: absolute; left: 5px; top: .9rem; bottom: .9rem; width: 2px; background: var(--border); }
+.news li::before {
+  content: ""; position: absolute; left: 0; top: 1.05rem; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+}
+.news li:first-child::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.news .date { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* ---------- About timeline ---------- */
+.timeline { border-left: 2px solid transparent; border-image: linear-gradient(var(--accent), var(--border)) 1; }
+.timeline .item { transition: transform .2s; }
+.timeline .item:hover { transform: translateX(3px); }
+.timeline .item:hover::before { background: var(--accent); }
+.timeline .item::before { transition: background .2s; }
+.timeline .when { font-weight: 600; color: var(--accent); font-size: .85rem; letter-spacing: .02em; }
+
+/* ---------- Research: colour by section ---------- */
+.project { --c: var(--accent); border-left: 4px solid var(--c); box-shadow: var(--shadow-sm); transition: box-shadow .2s, transform .2s; }
+.project:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+#llm-safety ~ .project   { --c: var(--c-safety); }
+#cancer ~ .project       { --c: var(--c-cancer); }
+#virtual-cell ~ .project { --c: var(--c-cell); }
+#llm-safety, #cancer, #virtual-cell { scroll-margin-top: 80px; }
+#llm-safety::after   { background: var(--c-safety); }
+#cancer::after       { background: var(--c-cancer); }
+#virtual-cell::after { background: var(--c-cell); }
+.project .status {
+  display: inline-block; font-weight: 600; color: var(--c);
+  background: color-mix(in srgb, var(--c) 11%, transparent); padding: .15rem .6rem; border-radius: 999px; margin-bottom: .5rem;
+}
+.project .tags li { background: color-mix(in srgb, var(--c) 11%, transparent); color: var(--c); }
+.project table tbody tr:last-child { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.project table tbody tr:last-child td:first-child { border-left: 3px solid var(--c); }
+
+/* ---------- Tags ---------- */
+.tags li { transition: transform .15s; }
+.tags li:hover { transform: translateY(-1px); }
+
+/* ---------- Publications ---------- */
+.pubs li { transition: background .2s; border-radius: 8px; padding-left: .6rem; padding-right: .6rem; margin: 0 -.6rem; }
+.pubs li:hover { background: var(--surface); }
+.pubs .links a {
+  display: inline-block; margin-top: .45rem; padding: .15rem .7rem; border: 1px solid var(--border); border-radius: 999px;
+}
+.pubs .links a:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+.pubs li.has-thumb { display: grid; grid-template-columns: 150px 1fr; column-gap: 1.2rem; align-items: start; }
+.pubs li.has-thumb > :not(.thumb) { grid-column: 2; }
+.pubs li.has-thumb > .thumb { grid-column: 1; grid-row: 1 / span 3; }
+.thumb { display: block; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .4s; }
+.thumb:hover img { transform: scale(1.06); }
+
+/* ---------- Figures & gallery ---------- */
+.figure { margin: 1.2rem 0; }
+.figure a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.figure img { display: block; width: 100%; height: auto; transition: transform .5s; }
+.figure a:hover img { transform: scale(1.03); }
+.figure figcaption, .shot figcaption { color: var(--muted); font-size: .88rem; margin-top: .5rem; }
+.project .figure { max-width: 420px; }
+main > .figure { max-width: 620px; }
+
+.gallery {
+  display: grid; gap: 1rem; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr;
+  height: clamp(340px, 46vw, 460px);
+}
+.shot { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); min-height: 0; }
+.shot-main { grid-row: 1 / span 2; }
+.shot a { display: block; height: 100%; }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+.shot-top img { object-position: top; }
+.shot:hover img { transform: scale(1.05); }
+.shot figcaption {
+  position: absolute; inset: auto 0 0 0; margin: 0; padding: 2.2rem .9rem .7rem; color: #fff; font-weight: 500;
+  background: linear-gradient(transparent, rgba(10,12,20,.78)); pointer-events: none; font-size: .9rem; line-height: 1.35;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 4vh 4vw;
+  background: rgba(8,10,16,.88); opacity: 0; transition: opacity .25s; cursor: zoom-out;
+}
+.lightbox.open { opacity: 1; }
+.lightbox img { max-width: 100%; max-height: 84vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); transform: scale(.96); transition: transform .25s; }
+.lightbox.open img { transform: none; }
+.lightbox p { color: #e7e8ea; margin: .8rem 0 0; text-align: center; font-size: .95rem; }
+.lightbox button {
+  position: absolute; top: 1rem; right: 1rem; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 1.3rem; cursor: pointer;
+}
+[data-zoom] { cursor: zoom-in; }
+
+/* ---------- Scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Footer ---------- */
+footer { position: relative; border-top: 0; }
+footer::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--grad); opacity: .6; }
+footer a { transition: color .2s; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .gallery { grid-template-columns: 1fr; grid-template-rows: none; height: auto; }
+  .shot-main { grid-row: auto; }
+  .shot { aspect-ratio: 4 / 3; }
+  .pubs li.has-thumb { grid-template-columns: 96px 1fr; }
+  .avatar-ring .avatar { width: 120px; height: 120px; }
+  .hero .avatar-ring { order: -1; justify-self: start; }
+  .hero-canvas { display: none; }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
