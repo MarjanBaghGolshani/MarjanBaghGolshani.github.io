@@ -1,0 +1,82 @@
+/* =====================================================================
+   Extras: optional features layered on top of style.css.
+   To remove everything: delete the <link> to this file and the <script>
+   for extras.js from the pages. To turn off one feature, set its switch
+   to false at the top of assets/extras.js.
+   ===================================================================== */
+
+/* ---------- Reading progress bar ---------- */
+.x-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 50;
+  background: var(--grad); transform-origin: 0 50%; transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ---------- Back to top ---------- */
+.x-top {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 40;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); color: var(--accent); font-size: 1.2rem; cursor: pointer;
+  box-shadow: var(--shadow-md); opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .25s, transform .25s, border-color .2s;
+}
+.x-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.x-top:hover { border-color: var(--accent); }
+
+/* ---------- Mouse-follow glow on cards ---------- */
+.card, .project { --mx: 50%; --my: 50%; }
+.x-glow:hover {
+  background-image: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--c, var(--accent)) 9%, transparent), transparent 45%);
+}
+
+/* ---------- Research map ---------- */
+.x-map {
+  margin: 1.6rem 0 .6rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+}
+.x-map svg { display: block; width: 100%; height: auto; }
+.x-map .edge { stroke: var(--border); stroke-width: 1.5; }
+.x-map .edge.hot { stroke: var(--c); stroke-width: 2.2; }
+.x-map .node { cursor: pointer; }
+.x-map .node circle { transition: r .2s, filter .2s; }
+.x-map .node:hover circle, .x-map .node:focus circle { filter: drop-shadow(0 0 6px var(--c)); }
+.x-map .node:focus { outline: none; }
+.x-map .label { font: 600 13px var(--sans); fill: var(--text); pointer-events: none; }
+.x-map .label.small { font-weight: 500; font-size: 11.5px; fill: var(--muted); }
+.x-map .hub-label { font: 600 15px var(--serif); fill: #fff; pointer-events: none; }
+.x-map .float { animation: x-float 6s ease-in-out infinite; transform-box: fill-box; }
+@keyframes x-float { 50% { transform: translateY(-4px); } }
+.x-map-hint { position: absolute; right: .8rem; bottom: .5rem; font-size: .75rem; color: var(--muted); pointer-events: none; }
+
+/* ---------- Results chart ---------- */
+.x-chart { margin: .4rem 0 1.2rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.x-metric { background: color-mix(in srgb, var(--c) 5%, transparent); border-radius: 8px; padding: .8rem 1rem; }
+.x-metric h4 { margin: 0 0 .5rem; font: 600 .85rem var(--sans); color: var(--muted); display: flex; justify-content: space-between; }
+.x-metric h4 b { color: var(--c); }
+.x-bar { display: grid; grid-template-columns: 7.5rem 1fr 3.6rem; align-items: center; gap: .5rem; font-size: .82rem; margin: .3rem 0; }
+.x-bar .track { display: block; height: 12px; background: var(--border); border-radius: 6px; overflow: hidden; }
+.x-bar .fill { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--muted); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+.x-bar.ours .fill { background: var(--c); }
+.x-bar .val { font-variant-numeric: tabular-nums; text-align: right; color: var(--muted); }
+.x-bar.ours .val, .x-bar.ours .name { color: var(--text); font-weight: 600; }
+
+/* ---------- Cite button ---------- */
+.x-cite-btn { font: inherit; font-size: .85rem; color: var(--accent); background: none; cursor: pointer;
+  display: inline-block; margin-top: .45rem; padding: .15rem .7rem; border: 1px solid var(--border); border-radius: 999px; }
+.x-cite-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.x-cite { grid-column: 2; margin-top: .6rem; position: relative; }
+.x-cite pre {
+  margin: 0; padding: .8rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; color: var(--text);
+}
+.x-cite .copy { position: absolute; top: .45rem; right: .45rem; font-size: .75rem; padding: .2rem .6rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--accent); cursor: pointer; }
+
+@media (max-width: 640px) {
+  .x-map .label.small { display: none; }
+  .x-bar { grid-template-columns: 6rem 1fr 3.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-map .float { animation: none; }
+  .x-bar .fill { transition: none; }
+}
